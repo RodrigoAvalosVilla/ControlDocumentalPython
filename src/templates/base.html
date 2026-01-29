@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block base_titulo %}{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="../static/assets/favicon.ico">
+    <link rel="stylesheet" href="{{ url_for('static', filename='libs/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="../static/css/base.css">
+</head>
+
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="border-end bg-white" id="sidebar-wrapper">
+            <div class="sidebar-heading border-bottom bg-light">Gerencias</div>
+            <div class="list-group list-group-flush">
+                <!-- Items del menú -->
+                {% for item in gerencias %}
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="{{ url_for('render_gerencia', id_gerencia=item.id_gerencia) }}">
+                        {{ item.nombre_gerencia }}
+                    </a>
+                {% endfor%}
+                <!-- Items del menú -->
+            </div>
+        </div>
+        <!-- Sidebar -->
+        <div id="page-content-wrapper">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-primary" id="sidebarToggle">Cerrar menú</button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-control="navbarSupportedContent"
+                        aria-expanded="false" aria-label="=Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <!-- Items -->
+                        <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                            <li class="nav-item active"><a class="nav-link" href="{{ url_for('index') }}">Inicio</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Opciones</a>
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item" href="#!">Opción 1</a>
+                                    <a class="dropdown-item" href="#!">Opción 2</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#!">Cerrar sesión</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <!-- Items -->
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar -->
+            <!-- Page content -->
+            <main class="container-fluid">
+            {% block base_content %}{% endblock %}
+            </main>
+            <!-- Page content -->
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="../static/js/base.js"></script>
+</body>
+
+</html>

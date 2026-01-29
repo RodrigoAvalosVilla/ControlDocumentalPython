@@ -1,0 +1,20 @@
+{% extends "home.html" %}
+
+{% block base_title %}{{ gerencia.nombre_gerencia }}{% endblock %}
+
+{% block base_content %}
+<div class="row">
+    <p>Hola desde {{ gerencia.nombre_gerencia }}</p>
+        {% for item in gerencia_departamentos %}
+        <div class="col">
+            <p>{{ item.nombre_departamento }}</p>
+        </div>
+        {% endfor %}
+</div>
+<div class="row">
+    <div class="col">
+        <button id="btnValidaGet" class="btn btn-primary col-2">get</button>
+    </div>
+</div>
+<script src="../static/js/gerencia.js"></script>
+{% endblock %}
